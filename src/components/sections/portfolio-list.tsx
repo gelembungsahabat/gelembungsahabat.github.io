@@ -6,7 +6,7 @@ export function Portfolio() {
   return (
     <section>
       <div className="portfolio-container">
-        <h2>Portfolio - Personal Projects</h2>
+        <h2 className="section-title">Portfolio - Personal Projects</h2>
         <div className="portfolio-grid">
           {portfolioListData
             .slice(0, 5)

@@ -34,7 +34,6 @@
   gap: var(--space-2);
 }
 
-
 /* Role line — medium weight, accent-tinted */
 .hero-lead {
   font-size: clamp(0.9375rem, 2.5vw, 1.0625rem);

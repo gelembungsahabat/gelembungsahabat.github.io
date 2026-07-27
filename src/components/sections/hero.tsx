@@ -6,7 +6,7 @@ export function Hero() {
     <section className="hero-wrapper">
       <div className="header">
         <div className="hero-header">
-          <h1 className="greeting">Muhammad Wildan</h1>
+          <h1>Muhammad Wildan</h1>
           <h2 className="hero-lead">
             Frontend Engineer | React & TypeScript Specialist
           </h2>

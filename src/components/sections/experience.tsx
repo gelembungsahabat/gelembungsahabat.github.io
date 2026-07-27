@@ -4,7 +4,7 @@ import { FaBriefcase, FaCalendar, FaMapMarkerAlt } from "react-icons/fa";
 
 export function Experience() {
   return (
-    <section className="section-experiences" tabIndex={0}>
+    <section className="section-experiences">
       <h2 className="section-title">Experience</h2>
 
       <div className="experiences-list">

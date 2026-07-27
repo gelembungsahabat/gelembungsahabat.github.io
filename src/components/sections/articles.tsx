@@ -6,7 +6,7 @@ export function Articles() {
   return (
     <section>
       <div className="articles-container">
-        <h2>Articles</h2>
+        <h2 className="section-title">Articles</h2>
         <div className="articles-grid">
           {articleListData
             .slice(0, 4)
