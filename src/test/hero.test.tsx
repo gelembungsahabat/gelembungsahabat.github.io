@@ -15,7 +15,7 @@ describe("<Hero />", () => {
     render(<Hero />);
     expect(
       screen.getByRole("heading", {
-        name: /frontend engineer.*react.*typescript specialist/i,
+        name: /software engineer/i,
         level: 2
       })
     ).toBeInTheDocument();
@@ -24,7 +24,7 @@ describe("<Hero />", () => {
   it("renders tagline with experience", () => {
     render(<Hero />);
     expect(
-      screen.getByText(/4 years building scalable, accessible web applications/i)
+      screen.getByText(/i solve complex problems across software engineering and iot/i)
     ).toBeInTheDocument();
   });
 
