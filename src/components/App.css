@@ -10,8 +10,8 @@
 
   /* Text — three distinct levels of hierarchy */
   --text-1: #f1f5f9;   /* primary   — headings, labels             */
-  --text-2: #94a3b8;   /* secondary — body copy, descriptions      */
-  --text-3: #64748b;   /* muted     — meta, captions               */
+  --text-2: #cbd5e1;   /* secondary — body copy, descriptions      */
+  --text-3: #94a3b8;   /* muted     — meta, captions               */
 
   /* Accent — ONE intentional color, used sparingly */
   --accent:        #6366f1;

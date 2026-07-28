@@ -4,8 +4,16 @@ import "./styles/hero.css";
 export function Hero() {
   return (
     <section className="hero-wrapper">
+      <div className="hero-bg" />
       <div className="header">
         <div className="hero-header">
+          <img
+            src="/images/pp.png"
+            alt="Muhammad Wildan"
+            className="hero-avatar"
+            width={96}
+            height={96}
+          />
           <h1>Muhammad Wildan</h1>
           <h2 className="hero-lead">
             Frontend Engineer | React & TypeScript Specialist
@@ -13,6 +21,11 @@ export function Hero() {
           <p className="hero-tagline">
             4 years building scalable, accessible web applications with modern
             JavaScript frameworks
+          </p>
+
+          <p className="hero-motto">
+            Clarity, collaboration, and care — writing code that communicates
+            intention
           </p>
 
           <div className="hero-badges">

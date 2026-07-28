@@ -42,22 +42,22 @@ export const articleListData: ArticleListData[] = [
   //   imgUrl: "/images/opm.jpg",
   //   href: "/anime-drawing",
   // },
-  {
-    title: "CS2 Tips",
-    subtitle: "Counter Strike 2 tips for beginner",
-    imgUrl: "/images/opm.jpg",
-    href: "/cs2-tips",
-  },
-  {
-    title: "Basic Aseprite (for pixel art)",
-    subtitle: "Basic Aseprite for you that interest for pixel art",
-    imgUrl: "/images/opm.jpg",
-    href: "/aseprite",
-  },
-  {
-    title: "HTMX 101",
-    subtitle: "We can learn how tf this thing works",
-    imgUrl: "/images/opm.jpg",
-    href: "/htmx",
-  },
+  // {
+  //   title: "CS2 Tips",
+  //   subtitle: "Counter Strike 2 tips for beginner",
+  //   imgUrl: "/images/opm.jpg",
+  //   href: "/cs2-tips",
+  // },
+  // {
+  //   title: "Basic Aseprite (for pixel art)",
+  //   subtitle: "Basic Aseprite for you that interest for pixel art",
+  //   imgUrl: "/images/opm.jpg",
+  //   href: "/aseprite",
+  // },
+  // {
+  //   title: "HTMX 101",
+  //   subtitle: "We can learn how tf this thing works",
+  //   imgUrl: "/images/opm.jpg",
+  //   href: "/htmx",
+  // },
 ];

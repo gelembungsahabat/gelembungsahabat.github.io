@@ -14,7 +14,6 @@ describe("<Articles />", () => {
   it("renders article cards with links", () => {
     render(<Articles />);
     const links = screen.getAllByRole("link");
-    // Each article card is an anchor, plus possible "View All Articles" link
     expect(links.length).toBeGreaterThanOrEqual(1);
   });
 
@@ -53,14 +52,6 @@ describe("<Articles />", () => {
 
     const wslLink = screen.getByRole("link", { name: /install wsl/i });
     expect(wslLink).toHaveAttribute("href", "/install-wsl");
-  });
-
-  it("renders the 'View All Articles' link when article count exceeds 4", () => {
-    render(<Articles />);
-    // The data has more than 4 articles (uncommented ones), so the link should appear
-    const viewAllLink = screen.getByRole("link", { name: /view all articles/i });
-    expect(viewAllLink).toBeInTheDocument();
-    expect(viewAllLink).toHaveAttribute("href", "/articles");
   });
 
   it("renders articles in a grid layout", () => {
