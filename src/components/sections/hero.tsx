@@ -16,16 +16,14 @@ export function Hero() {
           />
           <h1>Muhammad Wildan</h1>
           <h2 className="hero-lead">
-            Frontend Engineer | React & TypeScript Specialist
+            Software Engineer
           </h2>
           <p className="hero-tagline">
-            4 years building scalable, accessible web applications with modern
-            JavaScript frameworks
+            I solve complex problems across Software Engineering and IoT
           </p>
 
           <p className="hero-motto">
-            Clarity, collaboration, and care — writing code that communicates
-            intention
+            Clean code, real hardware, honest engineering
           </p>
 
           <div className="hero-badges">

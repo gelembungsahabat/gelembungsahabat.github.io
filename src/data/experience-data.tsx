@@ -23,9 +23,9 @@ export const experienceData: ExperienceData[] = [
       "Developed IoT systems for Coal Mining Sites",
     ],
     achievements: [
-      "Implemented best practice for Software Development",
-      "Developed GPS RTK for Coal Mining Unit project",
-      "Participated in meetings with principals",
+      "Wrote clear, maintainable code that the team could build on",
+      "Built GPS RTK system for a Coal Mining Unit",
+      "Sat in meetings with principals and helped shape technical decisions",
     ],
     technologies: [
       "ReactJS",
@@ -50,11 +50,11 @@ export const experienceData: ExperienceData[] = [
       "Participated in code reviews and mentored junior developers",
     ],
     achievements: [
-      "Built multiple internal tools using React and TypeScript, streamlining workflow efficiency across teams",
-      "Improved application performance through code optimization, lazy loading, and modern frontend practices",
-      "Implemented HTMX for progressive enhancement, reducing JavaScript complexity while maintaining interactivity",
-      "Enhanced application quality by implementing comprehensive testing with Vitest and React Testing Library",
-      "Mentored junior developers on React, TypeScript, and frontend best practices",
+      "Shipped internal tools with React and TypeScript that teams actually use",
+      "Cut page load times with code splitting, lazy loading, and sane defaults",
+      "Brought HTMX into the stack to reduce JS bloat while keeping interactivity",
+      "Added Vitest + React Testing Library — caught bugs before they hit production",
+      "Mentored juniors on React, TypeScript, and practical frontend patterns",
     ],
     technologies: [
       "React",
@@ -82,13 +82,13 @@ export const experienceData: ExperienceData[] = [
       "Ensured cross-browser compatibility and mobile responsiveness",
     ],
     achievements: [
-      "Built responsive landing pages with mobile-first approach achieving excellent user experience",
-      "Implemented pixel-perfect designs with high design fidelity from Figma mockups",
-      "Delivered projects on time with clean, maintainable code",
+      "Built landing pages that work on phones, tablets, and desktops",
+      "Translated Figma mockups into working interfaces",
+      "Delivered on time with clean, maintainable code",
     ],
     technologies: ["HTML", "CSS", "JavaScript", "Figma", "Responsive Design"],
     highlights: [
-      "Focused on pixel-perfect implementation and cross-browser compatibility",
+      "Focused on getting the details right and making it work across browsers",
     ],
   },
   {
@@ -103,12 +103,12 @@ export const experienceData: ExperienceData[] = [
       "Customized WordPress themes to meet client specifications",
     ],
     achievements: [
-      "Delivered multiple client projects on time and within budget",
-      "Customized WordPress themes achieving high client satisfaction",
-      "Implemented responsive designs ensuring mobile compatibility",
+      "Delivered multiple client WordPress sites on time",
+      "Customized themes to match each client's brand",
+      "Made sure every site worked on mobile out of the box",
     ],
     technologies: ["WordPress", "PHP", "HTML", "CSS", "JavaScript"],
-    highlights: ["Rapid project delivery and client-focused development"],
+    highlights: ["Tight turnaround times, happy clients"],
   },
   {
     date: "December 2019 – March 2020",
@@ -122,9 +122,9 @@ export const experienceData: ExperienceData[] = [
       "Collaborated with development team on various projects",
     ],
     achievements: [
-      "Completed multiple web development projects during internship",
-      "Gained foundational experience in HTML, CSS, and JavaScript",
-      "Demonstrated strong learning ability and adaptability",
+      "Completed projects during the internship",
+      "Learned HTML, CSS, and JavaScript on the job",
+      "Picked up new tools quickly and contributed to the team",
     ],
     technologies: ["HTML", "CSS", "JavaScript"],
     highlights: ["First professional exposure to web development"],

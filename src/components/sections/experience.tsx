@@ -62,16 +62,7 @@ export function Experience() {
               </div>
             </div>
 
-            {exp.highlights && exp.highlights.length > 0 && (
-              <div className="experience-highlights">
-                {exp.highlights.map((highlight, i) => (
-                  <p key={i} className="highlight-text">
-                    {highlight}
-                  </p>
-                ))}
-              </div>
-            )}
-          </article>
+            </article>
         ))}
       </div>
     </section>

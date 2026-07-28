@@ -6,12 +6,10 @@ export function InstallWSLArticle() {
     <ArticleWrapper>
       <h1>Install WSL</h1>
       <p>
-        Now developers can access the power of both Windows and Linux at the
-        same time on a Windows machine. The Windows Subsystem for Linux (WSL)
-        lets developers install a Linux distribution (such as Ubuntu, OpenSUSE,
-        Kali, Debian, Arch Linux, etc) and use Linux applications, utilities,
-        and Bash command-line tools directly on Windows, unmodified, without the
-        overhead of a traditional virtual machine or dualboot setup.
+        WSL (Windows Subsystem for Linux) lets you run Linux distributions
+        like Ubuntu, OpenSUSE, Kali, or Debian directly on Windows — no
+        virtual machine or dual-boot needed. You get Bash, Linux command-line
+        tools, and utilities side by side with your Windows apps.
       </p>
       <h2>Prerequisites</h2>
       <p>

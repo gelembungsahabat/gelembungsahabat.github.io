@@ -185,7 +185,13 @@ hr {
   padding: var(--space-6) var(--space-4);
 }
 
-@media (min-width: 768px) {
+@media (min-width: 640px) {
+  .homepage {
+    padding: var(--space-8) var(--space-5);
+  }
+}
+
+@media (min-width: 1024px) {
   .homepage {
     padding: var(--space-10) var(--space-6);
   }

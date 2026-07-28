@@ -20,12 +20,11 @@ export function About() {
             when using a product.
           </p>
 
-          <p>
-            Since then, I’ve built and maintained applications with technologies
-            like <code>ReactJS</code>, <code>TypeScript</code>,{" "}
-            <code>HTMX</code>, and <code>Go</code>. I worked on internal
-            dashboards and backend systems that improved performance, and
-            streamlined workflows.
+<p>
+            Since then, I've built and maintained applications with
+            <code>ReactJS</code>, <code>TypeScript</code>,
+            <code>HTMX</code>, and <code>Go</code> — internal dashboards,
+            backend systems, even IoT hardware for coal mining sites.
           </p>
 
           <p>

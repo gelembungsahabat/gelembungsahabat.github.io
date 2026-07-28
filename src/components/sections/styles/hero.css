@@ -112,7 +112,7 @@
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
-  padding: 0.4rem 0.7rem;
+  padding: 0.5rem 0.7rem;
   border-radius: 9999px;
   font-size: 0.8125rem;
   font-weight: 500;
@@ -150,6 +150,35 @@
   background: var(--bg);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
+}
+
+@media (max-width: 480px) {
+  .hero-stats {
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+  }
+  .stat-item {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-2);
+    text-align: right;
+  }
+}
+
+/* Sidebar layout makes hero narrow — stats need room */
+@media (min-width: 1024px) and (max-width: 1440px) and (orientation: landscape) {
+  .hero-stats {
+    grid-template-columns: 1fr;
+    gap: var(--space-2);
+  }
+  .stat-item {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-2);
+    text-align: right;
+  }
 }
 
 .stat-item {
