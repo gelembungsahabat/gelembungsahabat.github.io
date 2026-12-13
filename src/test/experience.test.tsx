@@ -7,31 +7,40 @@ describe("<Experience />", () => {
   it("renders the section heading", () => {
     render(<Experience />);
     expect(
-      screen.getByRole("heading", { name: /experience/i, level: 2 })
+      screen.getByRole("heading", { name: /experience/i, level: 2 }),
     ).toBeInTheDocument();
   });
 
   it("renders all experience roles", () => {
     render(<Experience />);
     expect(
-      screen.getByRole("heading", { name: /software engineer/i, level: 3 })
+      screen.getByRole("heading", {
+        name: /software engineer & iot engineer/i,
+        level: 3,
+      }),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("heading", { name: /product engineer/i, level: 3 })
+      screen.getByRole("heading", { name: /^software engineer$/i, level: 3 }),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("heading", { name: /frontend developer/i, level: 3 })
+      screen.getByRole("heading", { name: /product engineer/i, level: 3 }),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("heading", { name: /web developer/i, level: 3 })
+      screen.getByRole("heading", { name: /frontend developer/i, level: 3 }),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("heading", { name: /internship/i, level: 3 })
+      screen.getByRole("heading", { name: /web developer/i, level: 3 }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { name: /internship/i, level: 3 }),
     ).toBeInTheDocument();
   });
 
   it("renders company names", () => {
     render(<Experience />);
+    expect(
+      screen.getByText(/PT\. Kreasi Evolusi Nusantara/),
+    ).toBeInTheDocument();
     expect(screen.getByText(/CV Rangga/)).toBeInTheDocument();
     expect(screen.getByText(/Zero One Group/)).toBeInTheDocument();
     // Aegis E-Sport Academy appears in two experience entries
@@ -42,6 +51,7 @@ describe("<Experience />", () => {
 
   it("renders experience date ranges", () => {
     render(<Experience />);
+    expect(screen.getByText(/September 2026/)).toBeInTheDocument();
     expect(screen.getByText(/December 2025/)).toBeInTheDocument();
     // April 2021 appears in two date ranges
     const aprilElements = screen.getAllByText(/April 2021/);
@@ -76,7 +86,8 @@ describe("<Experience />", () => {
   it("renders employment type labels", () => {
     render(<Experience />);
     expect(screen.getAllByText(/Full-time/).length).toBeGreaterThanOrEqual(3);
-    expect(screen.getByText(/Contract/)).toBeInTheDocument();
+    // Two contract roles: PT. KEN and Nanas Media
+    expect(screen.getAllByText(/Contract/).length).toBe(2);
     // Internship appears as both role name and type badge
     const internshipElements = screen.getAllByText(/Internship/);
     expect(internshipElements.length).toBe(2);

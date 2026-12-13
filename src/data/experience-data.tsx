@@ -14,7 +14,7 @@ export const experienceData: ExperienceData[] = [
   {
     date: "September 2026 – Now",
     role: "Software Engineer & IoT Engineer",
-    company: "PT. KEN",
+    company: "PT. Kreasi Evolusi Nusantara",
     location: "Indonesia",
     type: "Contract",
     responsibilities: [
