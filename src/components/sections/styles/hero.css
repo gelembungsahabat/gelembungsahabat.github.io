@@ -1,249 +1,218 @@
-/* ─── Decorative background ─────────────────────────────────── */
+/* ─── Player card floating over the world ─────────────────────── */
 .hero-wrapper {
+  order: 1;
   position: relative;
-  overflow: hidden;
-}
-
-.hero-bg {
-  position: absolute;
-  inset: 0;
-  background: url("/images/background.svg") no-repeat center / cover;
-  opacity: 0.25;
+  z-index: 2;
+  flex: 1 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(1rem, 5vh, 3.5rem) 1rem 1rem;
   pointer-events: none;
-  z-index: 0;
 }
 
-/* ─── Hero wrapper ────────────────────────────────────────────── */
-.hero-wrapper {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-xl);
-  padding: var(--space-6);
-  box-shadow: var(--shadow-md);
-  margin-bottom: var(--space-8);
+.hero-wrapper .header {
+  pointer-events: auto;
+  width: min(820px, 100%);
+  padding: clamp(1rem, 3vw, 1.75rem);
+  display: grid;
+  gap: 1.1rem;
+  background: rgba(22, 20, 28, 0.84);
+  backdrop-filter: blur(2px);
 }
 
-@media (min-width: 768px) {
-  .hero-wrapper {
-    padding: var(--space-8);
-  }
-}
-
-@media (min-width: 1024px) and (orientation: landscape) {
-  .hero-wrapper {
-    margin-bottom: 0;
-  }
-}
-
-/* ─── Avatar ────────────────────────────────────────────────── */
-.hero-avatar {
-  width: 96px;
-  height: 96px;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 2px solid var(--accent-border);
-  box-shadow: var(--shadow-md);
-  margin-bottom: var(--space-1);
-}
-
-@media (min-width: 768px) {
-  .hero-avatar {
-    width: 120px;
-    height: 120px;
-  }
-}
-
-/* ─── Header block ────────────────────────────────────────────── */
-.header {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-6);
-  position: relative;
-  z-index: 1;
-}
-
-/* ─── Name + role + tagline ───────────────────────────────────── */
 .hero-header {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: clamp(1rem, 3vw, 1.5rem);
+  align-items: center;
 }
 
-/* Role line — medium weight, accent-tinted */
+.hero-avatar-frame {
+  padding: 6px;
+  background: url(/textures/planks.svg) 0 0 / 32px 32px;
+  border: var(--px) solid var(--ink);
+  box-shadow: inset 3px 3px 0 rgba(255, 255, 255, 0.2), inset -3px -3px 0 rgba(0, 0, 0, 0.35);
+}
+
+.hero-avatar {
+  display: block;
+  width: clamp(80px, 14vw, 112px);
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border: var(--px) solid var(--ink);
+  image-rendering: auto;
+}
+
+.game-title {
+  font-size: clamp(1.9rem, 6vw, 3.4rem);
+  font-weight: 700;
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: #ece7da;
+  text-shadow:
+    0 3px 0 #8d8a82,
+    0 6px 0 #55524c,
+    0 9px 0 #2b2926,
+    0 12px 12px rgba(0, 0, 0, 0.45);
+  margin-bottom: 0.9rem;
+}
+
 .hero-lead {
-  font-size: clamp(0.9375rem, 2.5vw, 1.0625rem);
-  font-weight: 500;
-  line-height: 1.4;
-  color: var(--accent-light);
-  margin-top: var(--space-1);
+  font-size: clamp(1.1rem, 2.4vw, 1.4rem);
+  color: var(--grass);
+  text-shadow: 2px 2px 0 #102008;
 }
 
-/* Bio — body text, muted */
 .hero-tagline {
-  font-size: 0.9375rem;
+  margin-top: 0.2rem;
+  font-size: 1rem;
   color: var(--text-2);
-  line-height: 1.7;
-  margin-top: var(--space-3);
-  max-width: 420px;
 }
 
-/* Personal motto — italic, subtle accent */
-.hero-motto {
-  font-size: 0.8125rem;
-  color: var(--accent-light);
-  font-style: italic;
-  line-height: 1.6;
-  margin-top: var(--space-2);
-  max-width: 420px;
-  border-left: 2px solid var(--accent);
-  padding-left: var(--space-3);
-}
-
-/* ─── Status badges ───────────────────────────────────────────── */
 .hero-badges {
   display: flex;
-  gap: var(--space-2);
   flex-wrap: wrap;
-  margin-top: var(--space-4);
+  gap: 0.4rem;
+  margin-top: 0.6rem;
 }
 
 .availability-badge,
 .location-badge {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-2);
-  padding: 0.5rem 0.7rem;
-  border-radius: 9999px;
-  font-size: 0.8125rem;
-  font-weight: 500;
-  line-height: 1;
-}
-
-/* Green dot + label — communicates status, not decoration */
-.availability-badge {
-  background: var(--success-bg);
-  color: var(--success);
-  border: 1px solid var(--success-border);
+  gap: 0.4rem;
+  font-size: 0.8rem;
+  padding: 0.25rem 0.55rem;
+  border: 2px solid var(--ink);
+  background: rgba(0, 0, 0, 0.4);
+  color: var(--text-1);
 }
 
 .availability-badge::before {
-  content: '';
-  display: inline-block;
-  width: 6px;
-  height: 6px;
-  background: var(--success);
-  border-radius: 50%;
+  content: "";
+  width: 8px;
+  height: 8px;
+  background: #8be03c;
+  box-shadow: 0 0 0 2px #1d3a0c;
+  animation: blink 1.2s steps(2) infinite;
 }
 
-.location-badge {
-  background: var(--surface-2);
-  color: var(--text-3);
-  border: 1px solid var(--border);
+.location-badge::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  background: var(--sky);
+  box-shadow: 0 0 0 2px #0f2e44;
 }
 
-/* ─── Stats row ───────────────────────────────────────────────── */
+@keyframes blink { 50% { opacity: 0.3; } }
+
+/* Wooden sign with the motto */
+.hero-sign {
+  justify-self: center;
+  position: relative;
+  padding: 0.6rem 1.1rem;
+  background:
+    linear-gradient(rgba(255, 236, 196, 0.42), rgba(255, 236, 196, 0.42)),
+    url(/textures/planks.svg) 0 0 / 32px 32px;
+  border: var(--px) solid #2e1f12;
+  box-shadow: inset 3px 3px 0 rgba(255, 255, 255, 0.2), inset -3px -3px 0 rgba(0, 0, 0, 0.3);
+  transform: rotate(-1.5deg);
+}
+
+.hero-motto {
+  font-size: clamp(0.95rem, 2vw, 1.1rem);
+  font-weight: 600;
+  color: #1e1208;
+  text-align: center;
+  text-shadow: none;
+}
+
+/* Stats as XP readouts */
 .hero-stats {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: var(--space-3);
-  padding: var(--space-4) var(--space-3);
-  background: var(--bg);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-lg);
-}
-
-@media (max-width: 480px) {
-  .hero-stats {
-    grid-template-columns: 1fr;
-    gap: var(--space-4);
-  }
-  .stat-item {
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: center;
-    gap: var(--space-2);
-    text-align: right;
-  }
-}
-
-/* Sidebar layout makes hero narrow — stats need room */
-@media (min-width: 1024px) and (max-width: 1440px) and (orientation: landscape) {
-  .hero-stats {
-    grid-template-columns: 1fr;
-    gap: var(--space-2);
-  }
-  .stat-item {
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: center;
-    gap: var(--space-2);
-    text-align: right;
-  }
+  gap: 0.5rem;
 }
 
 .stat-item {
   display: flex;
   flex-direction: column;
   align-items: center;
-  text-align: center;
-  gap: var(--space-1);
+  padding: 0.55rem 0.4rem;
+  background: rgba(0, 0, 0, 0.35);
+  border: 2px solid var(--ink);
+  box-shadow: inset 2px 2px 0 rgba(0, 0, 0, 0.4), inset -2px -2px 0 rgba(255, 255, 255, 0.08);
 }
 
 .stat-value {
-  font-size: 1.125rem;
+  font-size: clamp(1.2rem, 3vw, 1.6rem);
   font-weight: 700;
-  color: var(--text-1);
-  line-height: 1;
+  color: #b6ff5a;
+  text-shadow: 2px 2px 0 #000;
+  line-height: 1.1;
 }
 
 .stat-label {
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   color: var(--text-3);
-  font-weight: 500;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.06em;
+  text-align: center;
 }
 
-/* ─── Social links ────────────────────────────────────────────── */
-.social-icons {
+.hero-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-2);
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
 }
+
+.btn-cta { font-size: 1.1rem; padding: 0.85rem 1.4rem; }
+
+.availability-badge,
+.location-badge,
+.hero-motto,
+.stat-value,
+.stat-label { font-family: var(--font-pixel); }
+
+/* Play mode: the card steps out of the way and the world fills the screen.
+   Esc or the Exit button brings it back. */
+.hero-wrapper .header { transition: opacity 200ms ease, transform 200ms ease, visibility 0s; }
+.hero.is-playing .hero-wrapper .header {
+  opacity: 0;
+  transform: translateY(-12px);
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 200ms ease, transform 200ms ease, visibility 0s 200ms;
+}
+
+.social-icons { display: flex; flex-wrap: wrap; gap: 0.4rem; }
 
 .social-icon-link {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-2);
-  padding: 0.4375rem 0.875rem;
-  border-radius: var(--radius-md);
-  background: var(--surface-2);
-  border: 1px solid var(--border);
-  color: var(--text-2);
-  text-decoration: none;
-  font-size: 0.875rem;
-  font-weight: 500;
-  transition: background var(--transition), border-color var(--transition),
-              color var(--transition), transform var(--transition);
-}
-
-.social-icon-link svg {
-  font-size: 1rem;
-  flex-shrink: 0;
-}
-
-.social-icon-link:hover {
-  background: var(--accent-bg);
-  border-color: var(--accent-border);
+  gap: 0.4rem;
+  padding: 0.5rem 0.7rem;
+  font-size: 0.9rem;
   color: var(--text-1);
-  transform: translateY(-1px);
+  text-shadow: var(--shadow-text);
+  background: #4a4753;
+  border: var(--px) solid var(--ink);
+  box-shadow: inset 3px 3px 0 rgba(255, 255, 255, 0.18), inset -3px -3px 0 rgba(0, 0, 0, 0.35);
+  transition: transform var(--transition);
 }
 
-.social-icon-link:active {
-  transform: translateY(0);
-}
+.social-icon-link:hover { color: var(--gold); transform: translateY(-2px); }
 
-.social-icon-link:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
+@media (max-width: 560px) {
+  .hero-header { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+  .hero-badges { justify-content: center; }
+  .hero-actions { justify-content: center; }
+  .btn-cta { width: 100%; }
+  .social-icon-link span { display: none; }
 }

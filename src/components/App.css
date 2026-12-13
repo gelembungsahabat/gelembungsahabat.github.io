@@ -1,257 +1,354 @@
+/* Pixel display font: Jersey 10 (SIL Open Font License), self-hosted.
+   Chosen for legibility: 5/S, a/o and C/G/O stay distinct at small sizes.
+   It draws small for its em size, so size-adjust brings it in line with the
+   rest of the type scale. One weight only; the weight range stops browsers
+   from smearing it with fake bold. */
+@font-face {
+  font-family: "Pixel UI";
+  src: url(/fonts/jersey10-latin.woff2) format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  size-adjust: 135%;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Pixel UI";
+  src: url(/fonts/jersey10-latin-ext.woff2) format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  size-adjust: 135%;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
 :root {
-  /* ─── Color System ───────────────────────────────────────────── */
-  --bg:           #0f172a;   /* page background                     */
-  --surface:      #1e293b;   /* card / raised surfaces              */
-  --surface-2:    #293548;   /* slightly elevated surface           */
-  --border:       #475569;   /* default border                      */
-  --border-subtle:#2a3a50;   /* very faint divider                  */
-  --border-glass-strong: rgba(148, 163, 184, 0.15);
-  --border-glass-light:  rgba(148, 163, 184, 0.08);
+  /* ─── Palette ─────────────────────────────────────────────────── */
+  --ink: #0d0b11;
+  --text-1: #f6f1e4;
+  --text-2: #ddd5c3;
+  --text-3: #aaa292;
 
-  /* Text — three distinct levels of hierarchy */
-  --text-1: #f1f5f9;   /* primary   — headings, labels             */
-  --text-2: #cbd5e1;   /* secondary — body copy, descriptions      */
-  --text-3: #94a3b8;   /* muted     — meta, captions               */
+  --gold: #f7c948;
+  --gold-dark: #b8860b;
+  --grass: #6abe30;
+  --grass-dark: #3f7a1f;
+  --sky: #7ec8f2;
+  --cyan: #4fd6e8;
+  --red: #e8574f;
+  --purple: #a66cf0;
+  --signature: #8b5cf6;
 
-  /* Accent — ONE intentional color, used sparingly */
-  --accent:        #6366f1;
-  --accent-light:  #818cf8;
-  --accent-bg:     rgba(99, 102, 241, 0.10);
-  --accent-border: rgba(99, 102, 241, 0.22);
+  --panel: rgba(22, 20, 28, 0.9);
+  --panel-2: rgba(40, 36, 48, 0.92);
+  --bevel-hi: rgba(255, 255, 255, 0.16);
+  --bevel-lo: rgba(0, 0, 0, 0.5);
 
-  /* Semantic status colors */
-  --success:        #10b981;
-  --success-bg:     rgba(16, 185, 129, 0.10);
-  --success-border: rgba(16, 185, 129, 0.22);
+  /* kept for article pages / legacy components */
+  --accent: var(--grass);
+  --accent-light: var(--gold);
+  --surface-2: #2a2632;
+  --border: #4a4553;
 
-  --warning:    #f59e0b;
-  --warning-bg: rgba(245, 158, 11, 0.10);
+  /* ─── Type ────────────────────────────────────────────────────── */
+  --font-pixel: "Pixel UI", ui-monospace, "Cascadia Code", monospace;
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Code", "Source Code Pro", monospace;
+  --shadow-text: 2px 2px 0 rgba(0, 0, 0, 0.6);
 
-  --danger: #ef4444;
-  --danger-bg: rgba(239, 68, 68, 0.10);
+  /* ─── Blocks ──────────────────────────────────────────────────── */
+  --px: 3px;     /* one "pixel" of UI chrome */
+  --tex: 64px;   /* rendered size of one 16×16 texture tile */
 
-  --info:    #3b82f6;
-  --info-bg: rgba(59, 130, 246, 0.10);
-
-  /* ─── Typography ─────────────────────────────────────────────── */
-  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans',
-               Helvetica, Arial, sans-serif;
-  --font-mono: ui-monospace, 'SF Mono', 'Cascadia Code', 'Source Code Pro',
-               monospace;
-
-  /* ─── Spacing scale (8-pt grid) ─────────────────────────────── */
   --space-1: 0.25rem;
   --space-2: 0.5rem;
   --space-3: 0.75rem;
   --space-4: 1rem;
-  --space-5: 1.25rem;
   --space-6: 1.5rem;
   --space-8: 2rem;
-  --space-10: 2.5rem;
   --space-12: 3rem;
-  --space-16: 4rem;
 
-  /* ─── Radii ──────────────────────────────────────────────────── */
-  --radius-sm: 0.375rem;
-  --radius-md: 0.5rem;
-  --radius-lg: 0.75rem;
-  --radius-xl: 1rem;
+  --transition: 120ms steps(3, end);
 
-  /* ─── Shadows — offset-based, not blurry halos ───────────────── */
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.5), 0 1px 1px rgba(0, 0, 0, 0.3);
-  --shadow-md: 0 4px 8px rgba(0, 0, 0, 0.4), 0 2px 4px rgba(0, 0, 0, 0.3);
-  --shadow-lg: 0 8px 16px rgba(0, 0, 0, 0.4);
-
-  /* ─── Transitions ────────────────────────────────────────────── */
-  --transition: 150ms ease;
-  --transition-md: 250ms ease;
-
-  font-family: var(--font-sans);
+  /* Long-form content reads in a plain sans; the pixel font is for game chrome
+     (headings, labels, buttons, badges). */
+  font-family: var(--font-body);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  color-scheme: dark;
 }
 
-/* ─── Reset ───────────────────────────────────────────────────── */
 *, *::before, *::after {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 4.5rem;
+}
+
 html, body {
-  background: var(--bg);
+  background: #101014;
   color: var(--text-1);
   min-height: 100vh;
-  scroll-behavior: smooth;
   overflow-x: hidden;
 }
 
-/* ─── Typography scale ────────────────────────────────────────── */
-h1 {
-  font-size: clamp(1.875rem, 4vw, 2.5rem);
-  font-weight: 650;
-  line-height: 1.15;
-  letter-spacing: -0.03em;
+/* ─── Typography ──────────────────────────────────────────────── */
+h1, h2, h3, h4 {
+  font-family: var(--font-pixel);
   color: var(--text-1);
+  text-shadow: var(--shadow-text);
+  line-height: 1.2;
+  letter-spacing: 0.01em;
 }
 
-h2 {
-  font-size: clamp(1.125rem, 2.5vw, 1.375rem);
-  font-weight: 700;
-  line-height: 1.3;
-  letter-spacing: -0.01em;
-  color: var(--text-1);
-}
-
-h3 {
-  font-size: 1.0625rem;
-  font-weight: 600;
-  line-height: 1.4;
-  color: var(--text-1);
-}
-
-/* h4 used for section sub-labels — uppercase, muted */
+h2 { font-size: clamp(1.6rem, 3.6vw, 2.25rem); font-weight: 700; }
+h3 { font-size: 1.25rem; font-weight: 600; }
 h4 {
-  font-size: 0.6875rem;
+  font-size: 0.85rem;
   font-weight: 600;
-  line-height: 1.5;
-  color: var(--text-3);
+  color: var(--gold);
   text-transform: uppercase;
-  letter-spacing: 0.07em;
+  letter-spacing: 0.08em;
 }
 
 p {
-  font-size: 0.9375rem;
-  line-height: 1.75;
+  font-size: 1.05rem;
+  line-height: 1.7;
   color: var(--text-2);
 }
 
+strong { color: var(--gold); font-weight: 600; }
+
 a {
-  color: var(--accent-light);
+  color: var(--gold);
   text-decoration: none;
-  transition: color var(--transition);
 }
 
-a:hover {
-  color: var(--text-1);
-}
-
-a:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
-  border-radius: var(--radius-sm);
-}
-
-button {
-  font-family: inherit;
-  font-size: 0.9375rem;
-  font-weight: 500;
-  cursor: pointer;
-  transition: all var(--transition);
-}
-
-button:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
-
-button[disabled] {
-  opacity: 0.4;
-  cursor: not-allowed;
-}
+a:hover { color: #fff3c4; }
 
 code {
   font-family: var(--font-mono);
   font-size: 0.85em;
-  padding: 0.15em 0.45em;
-  background: var(--surface-2);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  color: var(--accent-light);
+  padding: 0.1em 0.45em;
+  background: rgba(0, 0, 0, 0.45);
+  border: 2px solid var(--ink);
+  box-shadow: inset 2px 2px 0 rgba(255, 255, 255, 0.08);
+  color: var(--cyan);
 }
 
-hr {
-  border: none;
-  height: 1px;
-  background: var(--border-subtle);
-  margin: var(--space-10) 0;
+button {
+  font-family: inherit;
+  cursor: pointer;
 }
 
-/* ─── Page layout ─────────────────────────────────────────────── */
-.homepage {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: var(--space-6) var(--space-4);
+button[disabled] { opacity: 0.45; cursor: not-allowed; }
+
+*:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
 }
 
-@media (min-width: 640px) {
-  .homepage {
-    padding: var(--space-8) var(--space-5);
-  }
+::selection { background: var(--grass); color: var(--ink); }
+
+/* ─── Shared chrome ───────────────────────────────────────────── */
+.game-panel {
+  background: var(--panel);
+  border: var(--px) solid var(--ink);
+  box-shadow:
+    inset var(--px) var(--px) 0 var(--bevel-hi),
+    inset calc(var(--px) * -1) calc(var(--px) * -1) 0 var(--bevel-lo),
+    6px 6px 0 rgba(0, 0, 0, 0.35);
 }
 
-@media (min-width: 1024px) {
-  .homepage {
-    padding: var(--space-10) var(--space-6);
-  }
-}
-
-/* Sidebar layout on wide landscape screens */
-@media (min-width: 1024px) and (orientation: landscape) {
-  .homepage {
-    padding: var(--space-10) var(--space-8);
-  }
-
-  .hero {
-    position: fixed;
-    top: var(--space-10);
-    width: 290px;
-  }
-
-  .sections {
-    margin-left: calc(290px + var(--space-10));
-  }
-}
-
-@media (min-width: 1440px) and (orientation: landscape) {
-  .hero {
-    width: 330px;
-  }
-
-  .sections {
-    margin-left: calc(330px + var(--space-12));
-  }
-}
-
-/* ─── Shared section-title label ─────────────────────────────── */
-/* Used by experience, skills, contact — small uppercase label    */
-/* before the section heading for rhythm                          */
-.section-label {
-  display: block;
-  font-size: 0.6875rem;
+.btn-primary,
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  font-family: var(--font-pixel);
+  font-size: 1rem;
   font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--accent-light);
-  margin-bottom: var(--space-2);
+  line-height: 1;
+  color: #fff;
+  text-shadow: var(--shadow-text);
+  padding: 0.75rem 1.15rem;
+  border: var(--px) solid var(--ink);
+  background: #6c6d77;
+  box-shadow:
+    inset var(--px) var(--px) 0 rgba(255, 255, 255, 0.3),
+    inset calc(var(--px) * -1) -4px 0 rgba(0, 0, 0, 0.38);
+  transition: transform var(--transition), filter var(--transition);
 }
+
+.btn-primary { background: #4c9628; }
+
+.btn-primary:hover,
+.btn-secondary:hover {
+  color: #fff6c8;
+  filter: brightness(1.15);
+  transform: translateY(-2px);
+}
+
+.btn-primary:active,
+.btn-secondary:active {
+  transform: translateY(1px);
+  box-shadow:
+    inset var(--px) var(--px) 0 rgba(0, 0, 0, 0.35),
+    inset calc(var(--px) * -1) calc(var(--px) * -1) 0 rgba(255, 255, 255, 0.12);
+}
+
+.btn-large { font-size: 1.1rem; padding: 0.9rem 1.4rem; }
+
+.tech-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.tech-badge {
+  font-size: 0.8rem;
+  line-height: 1;
+  padding: 0.35rem 0.5rem;
+  color: var(--text-1);
+  background: rgba(0, 0, 0, 0.4);
+  border: 2px solid var(--ink);
+  box-shadow: inset 2px 2px 0 rgba(255, 255, 255, 0.1);
+}
+
+.achievements-list { list-style: none; }
+
+.achievements-list li {
+  position: relative;
+  padding-left: 1.5rem;
+  color: var(--text-2);
+}
+
+.achievements-list li::before {
+  content: "★";
+  position: absolute;
+  left: 0;
+  color: var(--gold);
+  text-shadow: var(--shadow-text);
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ─── Section layout: digging down through the layers ─────────── */
+.sections > section {
+  position: relative;
+  padding: clamp(3.5rem, 8vw, 6rem) max(1rem, calc((100% - 1080px) / 2));
+  background-color: #2a1d14;
+  background-image: var(--layer-shade), var(--layer-tex);
+  background-size: auto, var(--tex) var(--tex);
+}
+
+.sections > section:nth-of-type(1) {
+  --layer-tex: url(/textures/dirt.svg);
+  --layer-shade: linear-gradient(rgba(10, 6, 2, 0.35), rgba(10, 6, 2, 0.5));
+}
+.sections > section:nth-of-type(2) {
+  --layer-tex: url(/textures/dirt.svg);
+  --layer-shade: linear-gradient(rgba(10, 6, 2, 0.5), rgba(10, 6, 2, 0.62));
+}
+.sections > section:nth-of-type(3) {
+  --layer-tex: url(/textures/stone.svg);
+  --layer-shade: linear-gradient(rgba(5, 5, 8, 0.45), rgba(5, 5, 8, 0.58));
+}
+.sections > section:nth-of-type(4) {
+  --layer-tex: url(/textures/stone.svg);
+  --layer-shade: linear-gradient(rgba(5, 5, 8, 0.58), rgba(5, 5, 8, 0.68));
+}
+.sections > section:nth-of-type(5) {
+  --layer-tex: url(/textures/deep.svg);
+  --layer-shade: linear-gradient(rgba(0, 0, 4, 0.35), rgba(0, 0, 4, 0.5));
+}
+.sections > section:nth-of-type(6) {
+  --layer-tex: url(/textures/deep.svg);
+  --layer-shade:
+    radial-gradient(ellipse at 50% 120%, rgba(255, 110, 30, 0.35), transparent 60%),
+    linear-gradient(rgba(0, 0, 4, 0.5), rgba(0, 0, 4, 0.62));
+}
+
+/* Layer seams */
+.sections > hr {
+  height: 16px;
+  border: 0;
+  margin: 0;
+  background-size: 32px 32px;
+  box-shadow: inset 0 4px 0 rgba(0, 0, 0, 0.55), inset 0 -3px 0 rgba(255, 255, 255, 0.07);
+}
+.sections > hr:nth-of-type(1) { background-image: url(/textures/dirt.svg); }
+.sections > hr:nth-of-type(2) { background-image: url(/textures/stone.svg); }
+.sections > hr:nth-of-type(3) { background-image: url(/textures/stone.svg); }
+.sections > hr:nth-of-type(4) { background-image: url(/textures/deep.svg); }
+.sections > hr:nth-of-type(5) { background-image: url(/textures/deep.svg); }
 
 .section-title {
-  font-size: clamp(1.125rem, 2.5vw, 1.375rem);
-  font-weight: 700;
-  color: var(--text-1);
-  margin-bottom: var(--space-6);
-  line-height: 1.3;
-  letter-spacing: -0.01em;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 1.75rem;
+  text-shadow: 3px 3px 0 #000;
 }
 
-/* ─── Scrollbar ───────────────────────────────────────────────── */
-::-webkit-scrollbar { width: 6px; }
-::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
-::-webkit-scrollbar-thumb:hover { background: var(--text-3); }
-* { scrollbar-width: thin; scrollbar-color: var(--border) transparent; }
+.section-title .pixel-icon {
+  flex-shrink: 0;
+  filter: drop-shadow(2px 2px 0 rgba(0, 0, 0, 0.6));
+}
+
+/* Pixel font for UI labels; everything else stays in the body font. */
+.tech-badge,
+.skill-badge,
+.featured-badge,
+.contact-links-label,
+.social-link,
+.social-icon-link,
+.portfolio-subtitle,
+.experience-company,
+.article-card h4 {
+  font-family: var(--font-pixel);
+}
+
+/* ─── Footer: bedrock ─────────────────────────────────────────── */
+.world-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem 1.5rem;
+  padding: 2.5rem 1rem;
+  font-family: var(--font-pixel);
+  text-align: center;
+  background-image: linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.35)), url(/textures/basalt.svg);
+  background-size: auto, var(--tex) var(--tex);
+  border-top: 4px solid var(--ink);
+}
+
+.world-footer p {
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  color: var(--text-3);
+  text-shadow: var(--shadow-text);
+}
+
+.footer-top {
+  font-size: 0.95rem;
+  text-shadow: var(--shadow-text);
+}
 
 /* ─── Accessibility ───────────────────────────────────────────── */
 .skip-link {
@@ -259,13 +356,11 @@ hr {
   top: -100px;
   left: 0;
   z-index: 10000;
-  background: var(--accent);
+  background: var(--grass-dark);
   color: #fff;
   padding: 0.75rem 1.5rem;
-  text-decoration: none;
-  border-radius: 0 0 var(--radius-md) 0;
+  border: var(--px) solid var(--ink);
   font-weight: 600;
-  transition: top var(--transition);
   opacity: 0;
   pointer-events: none;
 }
@@ -276,19 +371,17 @@ hr {
   pointer-events: auto;
 }
 
-*:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
-
 @media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
 }
 
 @media print {
-  .homepage { display: block; }
+  .sections > section { background: none; }
+  .site-nav, .achievement-stack, .world-canvas, .world-playzone, .footer-top { display: none !important; }
   a::after { content: " (" attr(href) ")"; }
 }

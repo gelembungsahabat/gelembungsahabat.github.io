@@ -1,106 +1,73 @@
-/* ─── Skills section ──────────────────────────────────────────── */
-.section-skills {
-  margin-bottom: var(--space-12);
-}
-
 .skills-content {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-xl);
-  padding: var(--space-6);
-  box-shadow: var(--shadow-sm);
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-6);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr));
+  gap: 1.25rem;
 }
 
-@media (min-width: 768px) {
-  .skills-content {
-    padding: var(--space-8);
-  }
-}
-
-/* ─── Skill category ─────────────────────────────────────────── */
 .skill-category {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
+  --ore: var(--cyan);
+  padding: 1rem;
 }
 
-.skill-category + .skill-category {
-  padding-top: var(--space-6);
-  border-top: 1px solid var(--border-subtle);
-}
+.skill-category.ore-cyan { --ore: var(--cyan); }
+.skill-category.ore-gold { --ore: var(--gold); }
+.skill-category.ore-red { --ore: var(--red); }
+.skill-category.ore-purple { --ore: var(--purple); }
 
 .skill-category-title {
   display: flex;
   align-items: center;
-  gap: var(--space-2);
-  font-size: 0.9375rem;
-  font-weight: 600;
-  color: var(--text-1);
-  margin: 0;
-  line-height: 1.4;
+  gap: 0.6rem;
+  font-size: 1.1rem;
+  margin-bottom: 0.85rem;
+  color: var(--ore);
 }
 
-.skill-category-icon {
-  display: inline-flex;
+.skill-category-icon { display: inline-flex; }
+
+/* Inventory grid */
+.skill-badges {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: 4px;
+  padding: 4px;
+  background: rgba(0, 0, 0, 0.35);
+  border: 2px solid var(--ink);
+}
+
+.skill-slot {
+  display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  width: 1.75rem;
-  height: 1.75rem;
-  font-size: 0.8125rem;
-  color: var(--accent-light);
-  background: var(--accent-bg);
-  border: 1px solid var(--accent-border);
-  border-radius: var(--radius-sm);
-  flex-shrink: 0;
+  gap: 0.35rem;
+  min-height: 92px;
+  padding: 0.5rem 0.35rem;
+  background: #3b3843;
+  border: 2px solid var(--ink);
+  box-shadow: inset 3px 3px 0 rgba(0, 0, 0, 0.45), inset -2px -2px 0 rgba(255, 255, 255, 0.1);
+  transition: transform var(--transition), background var(--transition);
 }
 
-/* ─── Badge list ─────────────────────────────────────────────── */
-.skill-badges {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-  padding-left: calc(1.75rem + var(--space-2)); /* align with category title text */
+.skill-slot:hover {
+  background: #4d4957;
+  transform: translateY(-3px);
+  box-shadow:
+    inset 3px 3px 0 rgba(0, 0, 0, 0.45),
+    inset -2px -2px 0 rgba(255, 255, 255, 0.1),
+    0 0 0 2px var(--ore);
 }
 
-/* ─── Individual badge ───────────────────────────────────────── */
+.skill-slot:hover .skill-item { animation: item-bob 0.6s steps(3) infinite alternate; }
+
+@keyframes item-bob {
+  to { transform: translateY(-3px); }
+}
+
 .skill-badge {
-  display: inline-flex;
-  align-items: center;
-  padding: 0.2rem 0.7rem;
-  background: var(--surface-2);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  font-size: 0.8125rem;
-  font-weight: 500;
-  color: var(--text-2);
-  line-height: 1.65;
-  transition: color var(--transition), background var(--transition), border-color var(--transition);
-}
-
-.skill-badge:hover {
+  font-size: 0.85rem;
+  line-height: 1.2;
+  text-align: center;
   color: var(--text-1);
-  background: var(--border);
-  border-color: var(--border);
-}
-
-/* ─── Responsive: single row layout on wider screens ──────────── */
-@media (min-width: 768px) {
-  .skill-category {
-    flex-direction: row;
-    align-items: flex-start;
-    gap: var(--space-4);
-  }
-
-  .skill-category-title {
-    min-width: 12rem;
-    padding-top: 0.2rem;
-  }
-
-  .skill-badges {
-    flex: 1;
-    padding-left: 0;
-  }
+  text-shadow: var(--shadow-text);
 }

@@ -1,70 +1,26 @@
-/* ─── Toast notification ──────────────────────────────────────── */
+/* ─── Toast notification (chat-message style) ─────────────────── */
 .toast {
   position: fixed;
-  bottom: 1.5rem;
-  right: 1.5rem;
+  left: 50%;
+  bottom: 8.5rem;
+  transform: translateX(-50%);
   z-index: 9999;
-
-  background: var(--surface-2);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-
-  padding: 0.75rem 1.125rem;
-  box-shadow: var(--shadow-lg);
-
-  animation: toast-in 200ms ease forwards;
+  padding: 0.6rem 1rem;
+  font-family: var(--font-pixel, monospace);
+  background: rgba(13, 11, 17, 0.88);
+  border: 3px solid #0d0b11;
+  box-shadow: inset 3px 3px 0 rgba(255, 255, 255, 0.14);
+  animation: toast-in 160ms steps(3) forwards;
 }
 
 .toast-message {
-  color: var(--text-1);
-  font-size: 0.9375rem;
-  font-weight: 500;
   display: block;
-}
-
-.toast-inner {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.toast-success svg {
-  color: var(--green, #22c55e);
-}
-
-.toast-error svg {
-  color: var(--danger);
-}
-
-.toast-success svg {
-  color: var(--success);
-}
-
-.toast-error svg {
-  color: var(--danger);
+  color: #b6ff5a;
+  font-size: 1rem;
+  text-shadow: 2px 2px 0 #000;
 }
 
 @keyframes toast-in {
-  from {
-    transform: translateY(8px);
-    opacity: 0;
-  }
-  to {
-    transform: translateY(0);
-    opacity: 1;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .toast {
-    animation: none;
-  }
-}
-
-@media (max-width: 480px) {
-  .toast {
-    bottom: 1rem;
-    right: 1rem;
-    left: 1rem;
-  }
+  from { opacity: 0; transform: translate(-50%, 8px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
 }

@@ -8,7 +8,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "test": "vitest"
+    "test": "vitest",
+    "textures": "node --experimental-strip-types scripts/gen-textures.ts"
   },
   "dependencies": {
     "@astrojs/react": "^5.0.3",

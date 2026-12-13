@@ -6,6 +6,7 @@ import {
   FaFileDownload,
 } from "react-icons/fa";
 import { Toast } from "../ui/toast";
+import { PixelIcon } from "../game/pixel-icon";
 import "./styles/contact.css";
 
 export function Contact() {
@@ -22,9 +23,12 @@ export function Contact() {
   };
 
   return (
-    <section className="section-contact">
-      <div className="contact-content">
-        <h2 className="section-title">Let's Work Together</h2>
+    <section id="contact" className="section-contact">
+      <div className="contact-content game-panel">
+        <h2 className="section-title">
+          <PixelIcon name="mail" size={28} />
+          Let's Work Together
+        </h2>
         <p className="contact-description">
           I'm open to new opportunities and interesting projects. Feel free to
           reach out if you'd like to discuss web development, React
