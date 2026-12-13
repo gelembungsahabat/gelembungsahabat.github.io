@@ -12,6 +12,30 @@ export type ExperienceData = {
 
 export const experienceData: ExperienceData[] = [
   {
+    date: "September 2026 – Now",
+    role: "Software Engineer & IoT Engineer",
+    company: "PT. KEN",
+    location: "Indonesia",
+    type: "Contract",
+    responsibilities: [
+      "Integrate Devices on Weightbridge with JIIPE Autogate Application",
+      "Bugfixes JIIPE Autogate Application",
+    ],
+    achievements: [
+      "Integrate Weightbridge Serial Data to JIIPE Autogate Application",
+      "Sat in meetings with principals and helped shape technical decisions",
+    ],
+    technologies: [
+      "ReactJS",
+      "Typescript",
+      "Rust",
+      "GitLab CI/CD",
+      "IoT",
+      "Linux",
+      "Docker",
+    ],
+  },
+  {
     date: "December 2025 – July 2026",
     role: "Software Engineer",
     company: "CV Rangga",
